@@ -6,72 +6,7 @@
 <meta name="description" content="OpenMedBed is an independent initiative developing accessible infrastructure for multimodal biophysical research.">
 <title>OpenMedBed | Multimodal Biophysical Research</title>
 
-<style>
-:root {
-  --navy:#142d3b;
-  --teal:#176d70;
-  --paper:#f8f7f2;
-  --ink:#203640;
-  --muted:#52676d;
-  --line:#d8dfdc;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,Segoe UI,sans-serif}
-a{color:inherit}
-a:focus-visible{outline:3px solid #c18b50;outline-offset:5px}
-.wrap{max-width:1160px;margin:auto;padding:0 32px}
-header{background:var(--paper);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:19px;padding-bottom:19px}
-.brand{font-size:25px;font-weight:750;letter-spacing:-1px;text-decoration:none}
-.brand span{color:var(--teal)}
-nav{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;font-weight:600}
-nav a{text-decoration:none}
-nav a:hover{text-decoration:underline}
-.hero{background:var(--navy);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:30px;padding-top:76px;padding-bottom:76px}
-.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:750;color:#91d4cc}
-.status{display:inline-flex;align-items:center;gap:9px;border:1px solid #577c80;border-radius:30px;padding:6px 13px;font-size:12px;letter-spacing:.6px;color:#c9e7df}
-.dot{width:8px;height:8px;border-radius:50%;background:#8bd4a7}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(38px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:22px 0}
-h2{font-size:clamp(27px,3vw,39px);line-height:1.2;letter-spacing:-.8px}
-h3{font-size:20px;line-height:1.3}
-.hero p{color:#d4e3e4;max-width:650px;font-size:19px}
-.button{display:inline-block;background:#a5ded3;color:#142d3b;padding:12px 20px;border-radius:4px;text-decoration:none;font-weight:700;font-size:15px}
-.hero svg{width:100%;height:auto}
-.caption{font-size:11px;color:#b8d0d0;text-align:center;letter-spacing:1px}
-.section{padding:65px 0}
-.kicker{color:var(--teal);text-transform:uppercase;font-size:12px;letter-spacing:2px;font-weight:750;margin-bottom:12px}
-.intro{max-width:800px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
-.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);padding:24px}
-.card .num{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:2px}
-.card h3{margin:12px 0}
-.card p{font-size:15px;color:var(--muted);margin:0}
-.band{background:#e9efeb}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:50px}
-.milestone{border-left:3px solid var(--teal);padding:0 0 0 18px;margin:20px 0}
-.milestone strong{display:block}
-.milestone p{font-size:15px;color:var(--muted);margin:3px 0}
-.notice{border-top:1px solid var(--line);padding-top:22px;font-size:14px;color:var(--muted)}
-footer{background:var(--navy);color:#d4e3e4;padding:30px 0;font-size:13px}
-footer strong{color:white;font-size:20px}
-footer p{margin:6px 0}
-@media(max-width:760px){
-  .wrap{padding-left:20px;padding-right:20px}
-  .hero .wrap,.split{grid-template-columns:1fr;gap:24px}
-  .hero .wrap{padding-top:45px;padding-bottom:45px}
-  .hero figure{max-width:340px;margin:auto}
-  .grid{grid-template-columns:1fr}
-  .section{padding:42px 0}
-  nav{gap:14px}
-  h1{letter-spacing:-1px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 
 <body>
@@ -79,14 +14,17 @@ footer p{margin:6px 0}
 <header>
 <div class="wrap">
 <a class="brand" href="#top">Open<span>Med</span>Bed</a>
-<nav aria-label="Main navigation">
-<a href="#vision">Vision</a>
-<a href="#research">Research</a>
-<a href="#methodology">Methodology</a>
-<a href="#mapping">Biological Mapping</a>
-<a href="#development">Development</a>
-<a href="#collaboration">Collaboration</a>
-</nav>
+<nav aria-label="Main navigation"><a href="vision.html">Vision</a>
+<a href="research.html">Research</a>
+<a href="methodology.html">Methodology</a>
+<a href="biological-framework.html">Biological Framework</a>
+<a href="hardware.html">Hardware</a>
+<a href="software.html">Software</a>
+<a href="collaboration.html">Collaboration</a>
+<a href="governance.html">Governance</a>
+<a href="safety.html">Safety &amp; Ethics</a>
+<a href="resources.html">Resources</a>
+<a href="about.html">About</a></nav>
 </div>
 </header>
 
@@ -102,9 +40,9 @@ ACTIVE DEVELOPMENT · FOUNDATIONAL RESEARCH
 
 <h1>Investigating the interconnected nature of life.</h1>
 
-<p>An independent initiative developing accessible, open-source research infrastructure for multimodal biophysics and networked biological systems.</p>
+<p>An independent initiative developing accessible, open-source experimental test platforms informed by published medical and scientific literature. We investigate physical interactions and networked biological systems; we do not develop treatment devices.</p>
 
-<a class="button" href="#research">Explore our research direction →</a>
+<a class="button" href="research.html">Explore our research direction →</a>
 </div>
 
 <figure style="margin:0">
@@ -154,315 +92,7 @@ ACTIVE DEVELOPMENT · FOUNDATIONAL RESEARCH
 </div>
 </section>
 
-<section class="section" id="vision">
-<div class="wrap">
-<div class="kicker">01 / Our vision</div>
-
-<h2>Life as a network of relationships</h2>
-
-<p class="intro">Living systems depend on interconnected anatomical, regulatory and communication networks. OpenMedBed seeks to investigate how these relationships respond to physical perturbations across spatial and temporal scales. Our instruments are a means of investigation; the networked nature of life is the subject.</p>
-
-<p class="intro">We aim to lower the barriers to independent experimentation by using affordable, commercially available components, building upon existing research and sharing reproducible methods.</p>
-
-<p class="intro">Rather than assuming that a particular frequency, wavelength or physical stimulus possesses an inherent therapeutic property, we seek to understand the conditions under which measurable interactions occur, how those interactions vary, and whether they can be independently reproduced.</p>
-</div>
-</section>
-
-<section class="section band" id="research">
-<div class="wrap">
-
-<div class="kicker">02 / Research architecture</div>
-<h2>Six interconnected areas of investigation</h2>
-
-<p class="intro">A proposed research program spanning biological understanding, physical instrumentation and experimental validation.</p>
-
-<div class="grid">
-
-<article class="card">
-<span class="num">01</span>
-<h3>Biological Network Mapping</h3>
-<p>Decompose anatomical systems and investigate their functional, regulatory and temporal relationships. Distinguish established physiology from unresolved hypotheses.</p>
-</article>
-
-<article class="card">
-<span class="num">02</span>
-<h3>Acoustic Research</h3>
-<p>Investigate spatial phase relationships, interference, modulation and mechanical interactions using independently controlled multichannel arrays.</p>
-</article>
-
-<article class="card">
-<span class="num">03</span>
-<h3>Electromagnetic Research</h3>
-<p>Develop configurable coil architectures for studying field distribution, relative phase and temporal interactions.</p>
-</article>
-
-<article class="card">
-<span class="num">04</span>
-<h3>Optical Research</h3>
-<p>Explore programmable light exposure, wavelength selection, pulse modulation and relationships with other physical modalities.</p>
-</article>
-
-<article class="card">
-<span class="num">05</span>
-<h3>Computational Systems &amp; Control</h3>
-<p>Integrate established software and instrumentation for reproducible signal generation, analysis and eventual feedback control.</p>
-</article>
-
-<article class="card">
-<span class="num">06</span>
-<h3>Experimental Validation</h3>
-<p>Develop calibration methods, physical phantoms and controlled experiments to distinguish measured effects from interpretation.</p>
-</article>
-
-</div>
-</div>
-</section>
-
-<section class="section" id="methodology">
-<div class="wrap">
-
-<div class="kicker">03 / Research methodology</div>
-<h2>Evidence before interpretation.</h2>
-
-<p class="intro">The research program distinguishes measurable physical stimuli, observed biological responses and demonstrated clinical benefits. Evidence for one does not automatically establish the others.</p>
-
-<p class="intro">Our objective is not to accumulate evidence in support of a predetermined conclusion, but to establish an organized body of knowledge from which better questions and more discriminating experiments can emerge.</p>
-
-<div class="grid">
-
-<article class="card">
-<span class="num">01</span>
-<h3>Literature Classification</h3>
-<p>Record original citations, experimental conditions, controls, measured outcomes and limitations. Assign unique identifiers to studies and preserve their original context.</p>
-</article>
-
-<article class="card">
-<span class="num">02</span>
-<h3>Evidence Assessment</h3>
-<p>Distinguish unsubstantiated claims, preliminary observations, independent replication, clinical evidence and established clinical applications. Assess methodological quality independently of relevance.</p>
-</article>
-
-<article class="card">
-<span class="num">03</span>
-<h3>Measurement Integrity</h3>
-<p>Document calibration, measurement uncertainty, environmental conditions and missing parameters. Intended instrument output must not be confused with measured exposure.</p>
-</article>
-
-<article class="card">
-<span class="num">04</span>
-<h3>Experimental Controls</h3>
-<p>Establish baselines, appropriate controls and single-modality comparisons before investigating combined physical stimuli. Begin with bench experiments and physical phantoms.</p>
-</article>
-
-<article class="card">
-<span class="num">05</span>
-<h3>Independent Reproduction</h3>
-<p>Develop accessible methods that other investigators can reproduce. Document unsuccessful experiments, contradictory findings and unexpected observations alongside positive results.</p>
-</article>
-
-<article class="card">
-<span class="num">06</span>
-<h3>Unresolved Questions</h3>
-<p>Maintain a separate register of hypotheses, uncertainties and research questions. Distinguish observations from interpretations and revise hypotheses when evidence warrants revision.</p>
-</article>
-
-</div>
-
-<h3 style="margin-top:32px">Optical research and spectral mapping</h3>
-
-<p class="intro">A proposed literature register will organize research across visible and near-infrared wavelengths, initially emphasizing approximately 400–1,000 nanometers. This range is a research boundary, not a recommendation for biological exposure.</p>
-
-<p class="intro">Studies will be compared by wavelength, spectral bandwidth, irradiance, radiant exposure, exposure duration, modulation, tissue or experimental model, measurement method and reported outcome.</p>
-
-<p class="intro">Particular attention will be given to dose-dependent responses, contradictory findings, spectral overlap, thermal effects and the distinction between biological activity and clinical benefit.</p>
-
-<p class="intro">Affordable methods for absolute optical irradiance and wavelength calibration remain unresolved engineering requirements. No nominal LED specification will be treated as a verified measurement.</p>
-
-</div>
-</section>
-
-<section class="section band" id="mapping">
-<div class="wrap">
-
-<div class="kicker">04 / Biological network mapping</div>
-
-<h2>Understanding function through relationships.</h2>
-
-<p class="intro">An organizing framework under development examines biological systems through seven interrelated functional domains. These domains are proposed research categories rather than diagnostic classifications or independently established biological mechanisms.</p>
-
-<div class="grid">
-
-<article class="card">
-<span class="num">01</span>
-<h3>Timing &amp; Synchronization</h3>
-<p>Temporal coordination, biological rhythms and the relationships between processes operating at different timescales.</p>
-</article>
-
-<article class="card">
-<span class="num">02</span>
-<h3>Transport &amp; Exchange</h3>
-<p>Movement and exchange of substances, resources and signals across biological compartments and boundaries.</p>
-</article>
-
-<article class="card">
-<span class="num">03</span>
-<h3>Signal Gain &amp; Transduction</h3>
-<p>Detection, amplification, attenuation and conversion of signals within and between biological systems.</p>
-</article>
-
-<article class="card">
-<span class="num">04</span>
-<h3>Regulation &amp; Feedback</h3>
-<p>Feedback mechanisms, adaptive responses and the maintenance or alteration of functional stability.</p>
-</article>
-
-<article class="card">
-<span class="num">05</span>
-<h3>Energy Utilization</h3>
-<p>Energy availability, conversion, allocation and relationships between metabolic demand and functional capacity.</p>
-</article>
-
-<article class="card">
-<span class="num">06</span>
-<h3>Repair &amp; Regeneration</h3>
-<p>Maintenance, remodeling, recovery and the conditions associated with biological repair processes.</p>
-</article>
-
-<article class="card">
-<span class="num">07</span>
-<h3>Informational &amp; Pattern Persistence</h3>
-<p>Mechanisms through which biological organization, cellular identity and functional patterns are maintained or altered over time.</p>
-</article>
-
-</div>
-
-<p class="intro" style="margin-top:30px">The framework emphasizes relationships between domains rather than treating them as isolated systems. Its value will depend on whether it supports useful, testable questions and improves the organization of existing biological knowledge.</p>
-
-</div>
-</section>
-
-<section class="section" id="development">
-<div class="wrap">
-
-<div class="kicker">05 / Development</div>
-<h2>Accessible by design. Extensible by intent.</h2>
-
-<p class="intro">Our initial platform is deliberately cost-constrained. Its capabilities are a starting point, not a boundary on future research.</p>
-
-<p class="intro">We seek to adopt existing technologies where appropriate, adapt them where necessary and develop new capabilities where existing solutions are insufficient. Attribution and applicable licensing will guide reuse.</p>
-
-<div class="grid">
-
-<article class="card">
-<span class="num">ACOUSTIC</span>
-<h3>Eight-Channel Research Platform</h3>
-<p>Independent signal generation and amplification for examining spatial phase relationships, interference, modulation and acoustic field distributions. Initial development emphasizes physical measurement and reproducibility.</p>
-</article>
-
-<article class="card">
-<span class="num">ELECTROMAGNETIC</span>
-<h3>Configurable Coil Architecture</h3>
-<p>Proposed independently controlled coil arrays for investigating spatial field distribution, relative phase, waveform behavior and interactions with experimental materials.</p>
-</article>
-
-<article class="card">
-<span class="num">OPTICAL</span>
-<h3>Sixteen-Channel Optical Architecture</h3>
-<p>A proposed array of eight spatial positions with two independently controlled wavelength channels per position. Development will begin with single-channel characterization before expanding to a complete array.</p>
-</article>
-
-</div>
-
-<h3 style="margin-top:32px">Optical engineering objectives</h3>
-
-<p class="intro">Initial candidate wavelengths include red light near 660 nanometers and near-infrared light near 808–810 nanometers. Final component selection will depend on literature assessment, spectral characteristics, cost, measurement capability and safety considerations.</p>
-
-<p class="intro">Electronic modulation, mechanical optical gating and hybrid approaches may be compared for cost, timing accuracy, thermal stability and scalability. An initial modulation range of 1–1,000 Hz is a provisional engineering objective, not a verified platform capability.</p>
-
-<h3>Multimodal integration</h3>
-
-<p class="intro">Acoustic, electromagnetic and optical subsystems are intended to support independent operation before combined experiments are attempted. Shared timing references may eventually permit controlled comparisons of temporal and spatial relationships across modalities.</p>
-
-<p class="intro">Each subsystem must be characterized within its own physical measurement framework. Shared modulation timing does not imply equivalence between different forms of energy or establish a biological coupling mechanism.</p>
-
-<div class="split" style="margin-top:35px">
-
-<div>
-<h3>Development principles</h3>
-
-<div class="milestone">
-<strong>Affordability</strong>
-<p>Reduce unnecessary dependence on specialized or proprietary equipment where reliable alternatives exist.</p>
-</div>
-
-<div class="milestone">
-<strong>Measurability</strong>
-<p>Prioritize characterization of actual physical output, including limitations and uncertainty.</p>
-</div>
-
-<div class="milestone">
-<strong>Modularity</strong>
-<p>Develop independent subsystems that can be characterized, modified and replaced without redesigning the entire platform.</p>
-</div>
-
-<div class="milestone">
-<strong>Transparency</strong>
-<p>Publish technical methods, component specifications, limitations and experimental results as resources become available.</p>
-</div>
-</div>
-
-<div>
-<h3>Development roadmap</h3>
-
-<div class="milestone">
-<strong>Phase Zero · In progress</strong>
-<p>Literature classification, research proposal, biological mapping and documentation infrastructure.</p>
-</div>
-
-<div class="milestone">
-<strong>First-generation hardware · In development</strong>
-<p>Eight-channel acoustic architecture; electromagnetic and optical modules under design.</p>
-</div>
-
-<div class="milestone">
-<strong>Experimental protocols · Planned</strong>
-<p>Calibration, field mapping, comparative controls and phantom studies.</p>
-</div>
-
-<div class="milestone">
-<strong>Open research resources · Planned</strong>
-<p>Technical documentation, source repositories and community discussion facilities.</p>
-</div>
-</div>
-
-</div>
-</div>
-</section>
-
-<section class="section band" id="collaboration">
-<div class="wrap">
-
-<div class="kicker">06 / Collaboration</div>
-
-<h2>Shared knowledge. Independent inquiry.</h2>
-
-<p class="intro">OpenMedBed welcomes the perspectives of researchers, engineers, physiologists, clinicians, software developers and independent investigators. Participation does not require agreement with a particular theoretical model. Constructive criticism, alternative hypotheses, replication and negative results are essential contributions.</p>
-
-<p class="intro">The long-term objective is to make meaningful experimental participation accessible to investigators who may not have access to institutional laboratories or substantial research funding, without compromising measurement integrity or experimental safety.</p>
-
-<p><strong>Collaboration infrastructure is in development.</strong> Contact information, technical repositories and a research forum will be introduced as they become available.</p>
-
-<div class="notice">
-
-<p><strong>Research integrity:</strong> OpenMedBed is an experimental research initiative, not a medical treatment provider. Its proposed technologies have not been established as safe or effective medical interventions. Our purpose is to investigate, measure, document and share.</p>
-
-<p><strong>Experimental safety:</strong> Initial hardware development is intended for bench characterization and nonliving experimental models. Biological exposure studies would require appropriate safety assessment, ethical oversight and applicable regulatory compliance.</p>
-
-</div>
-
-</div>
-</section>
-
+<section class="section"><div class="wrap"><div class="kicker">Explore OpenMedBed</div><h2>Research, engineering and open inquiry</h2><p class="intro">Explore our research direction, experimental platforms, evidence standards and governance. Acoustic development is the initial committed modality; magnetic engineering is in development and optical hardware is deferred.</p><div class="grid"><article class="card"><h3><a href="vision.html">Vision</a></h3></article><article class="card"><h3><a href="research.html">Research</a></h3></article><article class="card"><h3><a href="methodology.html">Methodology</a></h3></article><article class="card"><h3><a href="biological-framework.html">Biological Framework</a></h3></article><article class="card"><h3><a href="hardware.html">Hardware</a></h3></article><article class="card"><h3><a href="software.html">Software</a></h3></article><article class="card"><h3><a href="collaboration.html">Collaboration</a></h3></article><article class="card"><h3><a href="governance.html">Governance</a></h3></article><article class="card"><h3><a href="safety.html">Safety &amp; Ethics</a></h3></article><article class="card"><h3><a href="resources.html">Resources</a></h3></article><article class="card"><h3><a href="about.html">About</a></h3></article></div></div></section>
 </main>
 
 <footer>
@@ -472,7 +102,7 @@ ACTIVE DEVELOPMENT · FOUNDATIONAL RESEARCH
 
 <p>Open knowledge. Accessible instrumentation. Collaborative discovery.</p>
 
-<p>Foundational research · Website v0.2 · November 28, 2026</p>
+<p>Foundational research · Website v0.4 · Development preview · December 2026</p>
 
 </div>
 </footer>
