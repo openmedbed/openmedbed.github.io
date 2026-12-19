@@ -9,4 +9,26 @@
 <a href="licensing.html">Licensing</a>
 <a href="safety.html">Safety &amp; Ethics</a>
 <a href="resources.html">Resources</a>
-<a href="about.html">About</a><a class="forum" href="https://openmedbed.discourse.group/">Citizen Science Forum ↗</a></nav></div></header><main><section class="section"><div class="wrap"><h1>Software and control</h1><p>REAPER is the initial waveform sequencing environment. The UMC1820 and ADA8200 provide sixteen output channels at supported ADAT sample rates, pending integrated verification. Channel mapping, phase accuracy, latency and output calibration must be measured before experimental use.</p><p>Configurations and reproducible test procedures will be published following review. No public database connection is included in this release.</p></div></section></main><footer><div class="wrap"><strong>OpenMedBed</strong><p>Open knowledge. Accessible instrumentation. Collaborative discovery.</p><p>Foundational research · Website v0.5 · December 2026</p></div><div class="wrap"><p><a href="licensing.html">Open licensing</a></p></div></footer></body></html>
+<a href="about.html">About</a><a class="forum" href="https://openmedbed.discourse.group/">Citizen Science Forum ↗</a></nav></div></header><main>
+<section class="section"><div class="wrap">
+<div class="kicker">Software and control · Engineering preview 0.5</div>
+<h1>OpenfReQ Lab</h1>
+<p class="intro">Design an array of 2 to 16 audio signals, inspect their timing and share the files. The designer works in your browser and stays silent. You can explore it without lab equipment or REAPER.</p>
+<p><a class="button" href="openfreqlab/">Launch OpenfReQ Lab</a> &nbsp; <a href="openfreqlab/OpenfReQ-Lab-0.5.zip" download>Download the offline kit (.zip)</a></p>
+<div class="grid">
+<article class="card"><span class="num">01 / DESIGN</span><h3>Try a phase reversal</h3><p>Start with eight 40 Hz sine waves. Select − Phase step to reverse the progression. Notice how the traces change while positions stay fixed. The circle shows your settings. It does not predict the sound field.</p></article>
+<article class="card"><span class="num">02 / EXPORT</span><h3>Choose a format</h3><p>Save JSON to edit the design later. WAV kit creates aligned 48 kHz, 24-bit mono files. REAPER project adds a muted project with one color-coded track per channel. Both options download a ZIP.</p></article>
+<article class="card"><span class="num">03 / CHECK</span><h3>Verify the original ZIP</h3><p>Choose Verify &amp; record and select your export before extracting it. Check the result, then save manual observations separately. A file check cannot confirm the physical signal.</p></article>
+</div></div></section>
+<section class="section band"><div class="wrap split"><div><h2>Opening a REAPER project</h2>
+<p>Extract the entire exported ZIP into one folder. Keep the WAVs beside <code>OpenfReQ.RPP</code>. Open the project in <a href="https://www.reaper.fm/download.php">REAPER</a>, available separately.</p>
+<p><strong>Silence is intentional.</strong> The master and tracks start muted. Track sends to the master are disabled and no track hardware outputs are assigned. The WAVs already contain the specified gain, phase, delay and fades.</p>
+<p>Inspect the setup with amplifiers disconnected. A channel label does not identify a physical jack. Check routing and levels separately before any bench playback. See <a href="safety.html">Safety &amp; Ethics</a>.</p></div>
+<div><h2>What we tested</h2>
+<p>In Chromium on Linux we exported a two-channel delayed sweep, an eight-channel 40 Hz array and a sixteen-channel 34 Hz array. We checked the digital samples and opened the projects in REAPER 7.86 on Linux. We checked file references, alignment, mute settings and track sends.</p>
+<p>We have not verified Windows playback, UMC1820 or ADA8200 routing, analog phase accuracy, latency or calibration. Static color and frame calculations are available. There is no flashing display or instrument control.</p>
+<p>For a bench trial, see our <a href="methodology.html">draft measurement method</a>. Share reproducible observations on the <a href="https://openmedbed.discourse.group/">forum</a>. Include software versions and the settings you used. Omit personal data.</p></div></div></section>
+<section class="section"><div class="wrap"><h2>Portable by design</h2>
+<p class="intro">The offline kit includes the standalone HTML source, two sample designs, instructions and an optional Python audio checker. Designs retain the 0.4 JSON format. Clips are limited to 30 seconds. Save your work before closing. REAPER edits do not update the source design.</p>
+<p class="intro">This engineering tool contains no condition lookup, treatment presets or clinical recommendations. The software follows <a href="licensing.html">OpenMedBed’s licensing framework</a> (GPL-3.0-or-later). REAPER is a separate product and is not bundled.</p>
+</div></section></main><footer><div class="wrap"><strong>OpenMedBed</strong><p>Open knowledge. Accessible instrumentation. Collaborative discovery.</p><p>Foundational research · Website v0.5 · December 2026</p></div><div class="wrap"><p><a href="licensing.html">Open licensing</a></p></div></footer></body></html>

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en"><!-- SPDX-License-Identifier: GPL-3.0-or-later | OpenMedBed | Distributed without warranty. --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenfReQ Lab · Signal designer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4ee;color:#162f31;font:15px/1.5 system-ui,sans-serif}main,header,nav{max-width:1230px;margin:auto;padding:0 3%}header,nav,.row,.bar,.brand,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar,header{justify-content:space-between}header{padding-top:22px;padding-bottom:18px}.brand{font-size:24px;font-weight:750;letter-spacing:-1px}.brand svg{background:#12383b;border-radius:10px}small,.mono,output,th,.tag{font:12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.035em}small,.tag,th{text-transform:uppercase}.tag{border-radius:6px;padding:4px 8px;background:#dcebe3;color:#21654e}.top{background:#fffefa;border-bottom:1px solid #c9d2ca}nav{gap:24px}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #bdccc6;border-radius:7px;background:#fff;padding:9px 12px;max-width:100%;min-width:0}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{border-color:#117666;background:#edf6f1}button:disabled{opacity:.55;cursor:wait}button.primary{color:white;background:#126c5d;border-color:#126c5d}button.primary:hover{background:#0b574a}nav button{padding:10px 0 13px;border:0;border-bottom:3px solid transparent;background:none;border-radius:0;color:#516866}nav .on{color:#0e6958;border-color:#0e6958}main{padding-top:22px;padding-bottom:44px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:-.8px}h2{font-size:18px;letter-spacing:-.4px}p{font-size:14px;color:#506765;margin:8px 0}section,.card{border:1px solid #d6dfd7;background:#fffefa;border-radius:14px;padding:18px;margin:14px 0}.deck{display:grid;grid-template-columns:1fr 310px;gap:14px}.dark{background:#102e33;color:#f2fff9;border:0;min-width:0;margin-bottom:0}.dark p,.dark small{color:#acc9c6}.dark strong{color:#85e8bd}.dark canvas{width:100%;height:224px;display:block;margin:10px 0}.dark select{background:#204247;color:white;padding:4px 8px;border-color:#42656b}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:12px;margin:14px 0}.fields label, label.block{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600}.fields input,.fields select{width:100%;font-size:15px}input:invalid{border:2px solid #bf4930;background:#fff3ea}input[type=color]{height:48px}input[type=checkbox]{accent-color:#156557}input[type=number]{font-family:Consolas,monospace}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;margin:12px 0;text-align:left;white-space:nowrap}td,th{padding:7px;border-bottom:1px solid #e2e7df}td input{width:100%;min-width:82px;padding:7px}td:first-child{font-weight:700;min-width:84px}td:first-child i{display:inline-block;width:10px;height:10px;border-radius:100%;margin-right:7px;border:1px solid #0003}th{color:#526664}button.active{background:#e0f3eb;border-color:#177264}#msg{display:block;margin:12px 0;border-left:3px solid #21856a;padding:6px 12px;overflow-wrap:anywhere}#msg.bad{color:#942b17;border-color:#b23720;background:#fff0e4}#name{font-weight:650;width:260px}footer{margin-top:24px;color:#586967;font-size:13px}textarea{width:100%;resize:vertical}#patch{height:160px;border-radius:10px;background:#e4e8e3;margin:12px 0;max-width:380px}#checklog{white-space:pre-wrap;overflow-wrap:anywhere;color:#214d45}details{padding:12px 0}summary{cursor:pointer;font-weight:600}.warn{background:#fdf0da;border-color:#e7d5b0}.warn p{color:#68451e}
+@media(max-width:780px){.deck{grid-template-columns:1fr;gap:0}.actions button{padding:8px;font-size:13px}nav{gap:15px}nav button{font-size:13px}.dark canvas{height:185px}section{padding:14px}.fields{grid-template-columns:1fr 1fr}.brand{font-size:21px}.top header{gap:14px}.dark{margin:10px 0 0}#name{width:100%}}
+</style>
+<div class=top><header><div class=brand><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20H9C13 20 13 6 17 6S21 34 25 34 29 20 32 20H36" fill="none" stroke="#8df1bc" stroke-width="3"/></svg>OpenfReQ Lab <span class=tag>0.5 · Preview</span></div>
+<div class=actions><button id=load>Open design</button><input hidden type=file id=pick accept=".json"><button id=save>Save JSON</button><button id=render>WAV kit ↓</button><button id=rpp class=primary>REAPER project ↓</button></div></header>
+<nav><button class=on data-page=design>Signal design</button><button data-page=optical>Light &amp; timing</button><button data-page=verify>Verify &amp; record</button></nav></div>
+<main><div class=bar><input id=name aria-label="Design name" maxlength=72 value="Array study 01"><div class=row><a class=tag href="https://openmedbed.org/software.html">OMB software</a><span class=mono id=meta></span></div></div>
+<output id=msg role=status>Simulation only · No hardware control. Files never start playback.</output>
+<div id=design>
+<details id="guide"><summary>First run · How to open a project in REAPER</summary>
+<p>Try the 8-channel example or edit the rows below. Select <b>REAPER project ↓</b> to download a ZIP. Choose <b>Verify &amp; record</b> and check the original ZIP. Extract all files into one folder, then open <b>OpenfReQ.RPP</b> from that folder. Keep the WAV files beside it.</p>
+<p>All tracks and the master start muted. A silent project is expected. Track master sends are off. Hardware routing is intentionally unassigned on each track. Inspect the project with amplifiers disconnected. Delay, phase, gain and fades are already in the audio. Avoid applying them twice. Changing a track name does not change the signal.</p>
+<p>REAPER is optional and installed separately. Use <b>WAV kit ↓</b> for another player. JSON files retain the 0.4 design format. Changes in REAPER do not sync back to the designer.</p></details>
+<div class=deck>
+<section class=dark><div class=bar><small>Waveforms · Calculated</small><label>Trace <select id=trace aria-label="Trace selection"></select></label></div>
+<canvas id=scope aria-label="Calculated sample traces including envelope and onset"></canvas>
+<div class=bar><small id=window></small><label>View <select id=view><option value="steady">After onset</option><option value="start">Start</option><option value="full">Full duration</option></select></label></div></section>
+<section class=dark><div class=bar><small>Array · Plan view</small><strong id=count></strong></div><canvas id=ring aria-label="Channel azimuths on a nominal circle with initial phase pointers"></canvas><small>Position = azimuth · Hand = phase</small></section>
+</div>
+<section><div class=bar><h2>Signal settings</h2><span class=mono>48,000 samples/s · 24-bit PCM</span></div>
+<div class=fields>
+<label>Channels<select id=n></select></label>
+<label>Duration (s)<input id=duration type=number value=3 min=0.1 max=30 step=0.001></label>
+<label>Edge fade (ms)<input id=fade type=number min=1 max=40 step=1 value=10></label>
+<label>Frequency (Hz)<input id=freq type=number min=1 max=20000 step=any value=40></label>
+<label>Peak (dBFS)<input id=db type=number min=-90 max=-12 step=any value=-30></label>
+<label>Signal<select id=mode><option value=tone>Sine tone</option><option value=sweep>Linear sweep</option></select></label>
+<label>End Hz (sweep)<input type=number id=end min=1 max=20000 step=any value=80 disabled></label>
+</div>
+<div class=bar><div class=row><button id=apply>Apply Hz &amp; peak to all</button><button id=discard>Discard bulk edits</button></div><p>Duration includes delays and fades. Gain is digital peak, not a measured output.</p></div>
+</section>
+<section><div class=bar><h2>Channel map</h2><div class=row><button id=forward>+ Phase step</button><button id=reverse>− Phase step</button><button id=align>Zero phase</button><button id=space>Space evenly</button></div></div>
+<p>Phase buttons set ±360° ÷ N per channel. Azimuth starts at the top and increases clockwise. Position never sets phase. Edited values below control export.</p>
+<div class=scroll><table><thead><tr><th>Channel</th><th>Azimuth °</th><th>Phase °</th><th>Delay ms</th><th>Start Hz</th><th>Peak dBFS</th><th>Delay samples</th></tr></thead><tbody id=channels></tbody></table></div>
+<p>Positive phase advances the sine at its own onset. Positive delay adds leading silence, rounded to the nearest sample. Each sweep ends at the common end frequency at the end of the clip.</p>
+<details><summary>Rendering and bench limits</summary><p>Each mono file begins at sample zero. After the delay, local time t starts at zero. Phase in cycles = initial degrees / 360 + start Hz × t + ½ × sweep slope × t². Slope uses remaining duration. Raised-cosine edges, no normalization, no dither. Delays must leave room for both fades. The chart subsamples long traces and can alias. Use the file verifier for numerical checks.</p><p>Position is metadata only. Channels can overlap in the plan view. No acoustic propagation, exposure, spatial field or biological effects are simulated. This version accepts 2–16 channels and clips up to 30 seconds. The limit bounds local memory use.</p></details>
+</section></div>
+<div id=optical hidden>
+<section><h2>Static RGB reference</h2><p>Manual swatch only. Color and timing are saved with the design. The screen does not flash or follow playback.</p>
+<div class=fields><label>RGB code<input id=rgb type=color value="#477879"></label><label>Fixed refresh (Hz)<input type=number id=rate min=1 max=1000 step=any value=60></label><label>Target cycle (Hz)<input type=number id=target min=0.001 max=1000 step=any value=40></label><label>Sound lag (ms)<input type=number id=lag min=-10000 max=10000 step=any value=0></label></div>
+<div class=row><button id=show>Show color</button><button id=hide>Hide</button><span id=hex class=mono></span></div><div id=patch></div>
+<p>RGB is a display request. Wavelength, intensity and emitted timing are unmeasured.</p></section>
+<section><h2>Frame feasibility</h2><p id=timing></p><p>Assumes whole frames at a constant rate. Positive sound lag means sound arrives later. This calculation does not set the audio channel delays or establish synchronization.</p></section></div>
+<div id=verify hidden>
+<section><h2>Check an exported kit</h2><p>Select the original WAV or REAPER ZIP before extracting it. For a REAPER kit, the project must match the muted template. Checks the manifest, ordered channel IDs, SHA-256, PCM headers, length, sample peak and agreement with a second calculation of the samples. A passing file check cannot establish physical routing or calibration.</p>
+<button id=inspect>Choose ZIP to check</button><input hidden type=file id=zip accept=".zip"><pre id=checklog>Awaiting a file.</pre></section>
+<section><h2>Separate bench record</h2><p>Attach notes to the last successfully verified kit by its manifest digest. The record stays separate from the editable design. You can verify an earlier kit without changing the open design.</p>
+<div class=fields><label>Available equipment<input id=gear maxlength=250></label><label>Configured routing and clock<input id=route maxlength=400></label></div>
+<label class=block>Measured outputs, units, sensor placement and uncertainty<textarea id=notes rows=4 maxlength=4000 placeholder="Unmeasured"></textarea></label><br><button id=record disabled>Save bench record</button></section></div>
+<section class=warn><b>Bench use only</b><p>Start muted with amplifiers disconnected. Inspect the files and routing before any external playback. Digital gain alone cannot establish safe physical levels. No automatic playback, instrument control or human exposure protocols.</p></section>
+<footer>OpenfReQ Lab · Engineering preview 0.5 · <a href="https://openmedbed.org/software.html">OpenMedBed software</a> · <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0-or-later</a> · No warranty. Runs locally. No account or upload required. Save before closing.</footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), F=48000, M=8388607, tau=2*Math.PI, fmt='openfreqlab/0.4'
+const colors=['#8be5b5','#ffae75','#82c5ff','#fc97ad','#e3cd68','#b7a5ff','#50d9d1','#ffd5ba','#daeb8c','#c9c6fb','#f59be2','#93eeef','#e8b28f','#89be96','#e7edff','#fbc073']
+const keys=['azimuth','phase','delay','hz','peak'], limits=[[0,360],[-360,360],[0,29999],[1,20000],[-90,-12]]
+let channels=[], verified=null, busy=false, pending=false
+const say=(t,bad=false)=>{$('msg').textContent=t;$('msg').className=bad?'bad':''}
+function need(ok,t){if(!ok)throw Error(t)}
+const num=(x,l,h)=>Number.isFinite(x)&&x>=l&&x<=h
+const lengthOf=d=>Math.round(d.duration*F), delayOf=c=>Math.round(c.delay*48)
+const id=i=>'CH'+String(i+1).padStart(2,'0')
+function validate(d){
+ need(d&&d.format===fmt,'Choose an OpenfReQ Lab 0.4 or 0.5 design JSON.')
+ need(typeof d.name==='string'&&d.name.trim()&&d.name.length<=72&&!/[\r\n]/.test(d.name),'Enter a design name.')
+ need(d.sampleRate===F&&d.bits===24&&['tone','sweep'].includes(d.mode),'Unsupported render format.')
+ need(num(d.duration,.1,30)&&Number.isInteger(d.fade)&&num(d.fade,1,40)&&num(d.end,1,20000),'Check duration, fade and sweep end.')
+ need(Array.isArray(d.channels)&&num(d.channels.length,2,16),'Choose 2 to 16 channels.')
+ need(/^#[0-9a-f]{6}$/i.test(d.rgb)&&typeof d.rgb==='string'&&num(d.rate,1,1000)&&num(d.target,.001,1000)&&num(d.lag,-10000,10000),'Check optical settings.')
+ d.channels.forEach((c,i)=>{
+  need(c&&c.id===id(i)&&keys.every((k,j)=>num(c[k],...limits[j])),id(i)+' has invalid settings or order.')
+  need(lengthOf(d)-delayOf(c)>2*d.fade*48,id(i)+' delay leaves insufficient time for fades.')
+ })
+ return d
+}
+function design(){
+ const d={format:fmt,name:$('name').value,sampleRate:F,bits:24,mode:$('mode').value,rgb:$('rgb').value,channels:channels.map(c=>({...c}))}
+ for(let k of ['duration','fade','rate','target','lag','end'])d[k]=$(k).valueAsNumber
+ return validate(d)
+}
+function resize(n){
+ const m=channels.length
+ channels=channels.slice(0,n)
+ for(let i=m;i<n;i++)channels.push({id:id(i),azimuth:i*360/n,phase:i*360/n,delay:0,hz:$('freq').valueAsNumber,peak:$('db').valueAsNumber})
+ $('n').value=n
+ table()
+}
+function table(){
+ $('channels').replaceChildren();$('trace').replaceChildren(new Option('All','all'))
+ channels.forEach((c,i)=>{
+  $('trace').add(new Option(id(i),i))
+  const tr=$('channels').insertRow()
+  tr.insertCell().innerHTML='<i style="background:'+colors[i]+'"></i>'+id(i)
+  keys.forEach((k,j)=>{
+   const input=document.createElement('input')
+   Object.assign(input,{type:'number',step:'any',min:limits[j][0],max:limits[j][1],value:c[k],required:true})
+   input.setAttribute('aria-label',id(i)+' '+k);input.oninput=()=>{c[k]=input.valueAsNumber;update()}
+   tr.insertCell().append(input)
+  })
+  tr.insertCell().className='mono'
+ })
+ update()
+}
+function sample(d,c,n){
+ const a=delayOf(c),s=n-a,L=lengthOf(d)-a,r=d.fade*48
+ if(s<0||s>=L)return 0
+ const t=s/F, end=d.mode==='tone'?c.hz:d.end
+ const env=.5-.5*Math.cos(Math.PI*Math.min(1,s/r,(L-1-s)/r))
+ return 10**(c.peak/20)*env*Math.sin(tau*(c.phase/360+t*(c.hz+.5*(end-c.hz)*s/(L-1))))
+}
+function canvas(k){
+ let e=$(k),w=e.clientWidth,h=e.clientHeight,r=window.devicePixelRatio||1
+ e.width=w*r;e.height=h*r
+ let g=e.getContext('2d');g.scale(r,r);g.font='12px monospace';return [g,w,h]
+}
+function draw(d){
+ if($('design').hidden)return
+ const [g,w,h]=canvas('scope'),[q,W,H]=canvas('ring'),N=channels.length
+ function line(z,a,b,x,y,color,width=1){z.strokeStyle=color;z.lineWidth=width;z.beginPath();z.moveTo(a,b);z.lineTo(x,y);z.stroke()}
+ for(let j=0;j<=10;j++)line(g,w*j/10,0,w*j/10,h,'#24474b')
+ for(let j=0;j<=8;j++)line(g,0,h*j/8,w,h*j/8,j===4?'#567476':'#24474b')
+ if(!d){$('window').textContent='Review settings';return}
+ const list=channels.filter((c,i)=>$('trace').value==='all'||+$('trace').value===i)
+ let L=lengthOf(d),a=$('view').value==='steady'?Math.max(...list.map(delayOf))+48*d.fade:0
+ let b=$('view').value==='full'?L-1:Math.min(L-1,a+Math.max(10,Math.round(2*F/list[0].hz)))
+ let scale=.42*h/Math.max(...list.map(c=>10**(c.peak/20)))
+ for(let c of list){
+  g.strokeStyle=colors[channels.indexOf(c)];g.lineWidth=1.8;g.beginPath()
+  for(let j=0;j<=w*2;j++){let n=Math.round(a+(b-a)*j/(2*w));g.lineTo(j/2,h/2-scale*sample(d,c,n))}
+  g.stroke()
+ }
+ $('window').textContent=(a/48).toFixed(2)+' – '+(b/48).toFixed(2)+' ms · auto scale'
+ const x=W/2,y=H/2,R=Math.min(x,y)-27
+ for(let r of [R/2,R]){q.strokeStyle='#497075';q.beginPath();q.arc(x,y,r,0,tau);q.stroke()}
+ line(q,x-R,y,x+R,y,'#34595c');line(q,x,y-R,x,y+R,'#34595c')
+ q.textAlign='center';q.textBaseline='middle'
+ channels.forEach((c,i)=>{
+  let t=c.azimuth*tau/360,p=c.phase*tau/360,X=x+R*Math.sin(t),Y=y-R*Math.cos(t)
+  q.fillStyle=colors[i];q.beginPath();q.arc(X,Y,10,0,tau);q.fill()
+  line(q,X,Y,X+8*Math.sin(p),Y-8*Math.cos(p),'#102e33',2)
+  q.fillText(i+1,x+(R+18)*Math.sin(t),y-(R+18)*Math.cos(t))
+ })
+}
+function update(){
+ $('end').disabled=$('mode').value==='tone'
+ $('count').textContent=channels.length+' CH'
+ channels.forEach((c,i)=>$('channels').rows[i].cells[6].textContent=delayOf(c))
+ $('hex').textContent=$('rgb').value
+ try{
+  let d=design(),r=d.rate/d.target,m=Math.round(r)
+  $('timing').textContent=(1000/d.target).toFixed(4)+' ms per cycle · '+r.toFixed(5)+' frames/cycle · '+(d.lag*d.target*.36).toFixed(3)+'° delay. '+(r<2?'Above the two-frame limit.':Math.abs(r-m)>1e-9?'No repeating whole-frame cycle of exactly this length.':m%2?'Fixed cycle possible with unequal on/off frame counts.':'Equal on/off frame counts possible.')
+  $('meta').textContent=channels.length+' CH · '+d.duration+' s · '+(lengthOf(d)*3*channels.length/1e6).toFixed(2)+' MB PCM'
+  draw(d);say(pending?'Apply or discard pending Hz and peak edits.':'Design valid · Simulation only · Physical output unverified')
+ }catch(e){draw(null);$('timing').textContent=$('meta').textContent='Check settings';say(e.message,true)}
+}
+function wrap(k,f){$(k).onclick=async()=>{try{await f()}catch(e){say(e.message,true)}}}
+function save(file,data,type){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+const json=x=>JSON.stringify(x,null,2)
+function restore(d){
+ validate(d)
+ if(!confirm('Replace the open signal design? Unsaved design edits will be lost.'))return
+ pendingBulk(false);for(let k of ['name','duration','fade','mode','end','rgb','rate','target','lag'])$(k).value=d[k]
+ $('patch').style.background='';$('freq').value=d.channels[0].hz;$('db').value=d.channels[0].peak
+ channels=d.channels.map((c,i)=>Object.fromEntries(['id',...keys].map(k=>[k,c[k]])))
+ $('n').value=channels.length;table()
+}
+function pendingBulk(v){
+ pending=v;$('apply').textContent=v?'Apply pending changes to all':'Apply Hz & peak to all'
+ $('apply').className=v?'primary':''
+ $('save').disabled=$('render').disabled=$('rpp').disabled=v
+}
+for(let k of ['freq','db'])$(k).oninput=()=>{pendingBulk(true);say('Apply Hz and peak to all channels or discard the pending edits before exporting.')}
+wrap('discard',()=>{$('freq').value=channels[0].hz;$('db').value=channels[0].peak;pendingBulk(false);update()})
+for(let i=2;i<=16;i++)$('n').add(new Option(i,i))
+$('n').onchange=()=>{
+ let n=+$('n').value
+ if(pending){$('n').value=channels.length;say('Apply or discard bulk edits first.',true);return}
+ if(n<channels.length&&!confirm('Remove the last '+(channels.length-n)+' channels?')){$('n').value=channels.length;return}
+ resize(n);say('Existing channels retained. Use Space evenly and a Phase step for a uniform array.')
+}
+for(let k of ['duration','fade','mode','end','rate','target','lag','trace','view','name','rgb'])$(k).oninput=()=>{if(k==='rgb')$('patch').style.background='';update()}
+for(let [k,v] of [['forward',1],['reverse',-1],['align',0],['space',1]])wrap(k,()=>{channels.forEach((c,i)=>c[k==='space'?'azimuth':'phase']=v*360*i/channels.length);table()})
+wrap('apply',()=>{let hz=$('freq').valueAsNumber,peak=$('db').valueAsNumber;need(num(hz,1,20000)&&num(peak,-90,-12),'Enter a valid frequency and peak.');channels.forEach(c=>Object.assign(c,{hz,peak}));pendingBulk(false);table()})
+wrap('show',()=>{$('patch').style.background=$('rgb').value})
+wrap('hide',()=>{$('patch').style.background=''})
+wrap('load',()=>$('pick').click())
+$('pick').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{need(f.size<100000,'Design is too large.');restore(JSON.parse(await f.text()))}catch(err){say(err.message,true)}}
+wrap('save',()=>save('design.json',json(design()),'application/json'))
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>{
+ for(let c of document.querySelectorAll('nav button')){$(c.dataset.page).hidden=c!==b;c.classList.toggle('on',c===b)}
+ $('patch').style.background='';update()
+}
+function redraw(){try{draw(design())}catch{draw(null)}}
+window.onresize=redraw
+if(window.ResizeObserver)new ResizeObserver(redraw).observe($('scope'))
+resize(8)
+// Fixed PCM profile. Each file has the same sample count and time origin.
+const enc=s=>new TextEncoder().encode(s),dec=a=>new TextDecoder('utf-8',{fatal:true}).decode(a)
+const view=a=>new DataView(a.buffer,a.byteOffset,a.byteLength)
+function header(L){
+ let a=new Uint8Array(44),v=view(a)
+ for(let [i,s] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])a.set(enc(s),i)
+ for(let [i,n] of [[4,36+3*L+(L%2)],[16,16],[24,F],[28,3*F],[40,3*L]])v.setUint32(i,n,true)
+ for(let [i,n] of [[20,1],[22,1],[32,3],[34,24]])v.setUint16(i,n,true)
+ return a
+}
+function wav(d,c){
+ let L=lengthOf(d),a=new Uint8Array(44+3*L+(L%2));a.set(header(L))
+ for(let n=0,j=44;n<L;n++){let x=Math.round(M*sample(d,c,n));a[j++]=x;a[j++]=x>>8;a[j++]=x>>16}
+ return a
+}
+async function sha(a){
+ need(globalThis.crypto?.subtle,'SHA-256 unavailable. Open locally in current Firefox or Chrome, or over HTTPS.')
+ return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),n=>n.toString(16).padStart(2,'0')).join('')
+}
+const crcTable=Uint32Array.from({length:256},(_,x)=>{for(let i=0;i<8;i++)x=x&1?0xedb88320^(x>>>1):x>>>1;return x})
+function crc(a){let x=-1;for(let i=0;i<a.length;i++)x=(x>>>8)^crcTable[(x^a[i])&255];return (x^-1)>>>0}
+// Store-only ZIP. Reject other archive layouts in this version.
+function archive(files){
+ let chunks=[],dir=[],off=0,size=0
+ for(let [name,data] of files){
+  let key=enc(name),h=new Uint8Array(30+key.length),v=view(h)
+  v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);v.setUint32(14,crc(data),true)
+  for(let j of [18,22])v.setUint32(j,data.length,true)
+  v.setUint16(26,key.length,true);h.set(key,30)
+  let a=new Uint8Array(46+key.length),b=view(a);b.setUint32(0,0x02014b50,true);b.setUint16(4,20,true)
+  a.set(h.slice(4,30),6);b.setUint32(42,off,true);a.set(key,46)
+  chunks.push(h,data);dir.push(a);size+=a.length;off+=h.length+data.length
+ }
+ let e=new Uint8Array(22),v=view(e);v.setUint32(0,0x06054b50,true)
+ for(let j of [8,10])v.setUint16(j,files.length,true)
+ v.setUint32(12,size,true);v.setUint32(16,off,true)
+ return new Blob([...chunks,...dir,e])
+}
+const wait=()=>new Promise(r=>setTimeout(r,5))
+function lock(v){busy=v;document.querySelectorAll('button,input,select,textarea').forEach(e=>{if(v)e.dataset.locked=e.disabled?'1':'0';e.disabled=v||e.dataset.locked==='1'});$('record').disabled=v||!verified}
+// Project text is built only from validated numeric values and internal channel IDs.
+// No user strings, absolute paths, automation, effects or output sends.
+function project(d){
+ const seconds=(lengthOf(d)/F).toFixed(12)
+ let lines=['<REAPER_PROJECT 0.1 "OpenfReQ Lab 0.5" 0','  SAMPLERATE 48000 1 0','  TIMELOCKMODE 0','  TEMPO 120 4 4','  MASTERMUTESOLO 1','  MARKER 1 0 "Start" 0 0 1','  MARKER 2 '+seconds+' "End" 0 0 1']
+ d.channels.forEach((c,i)=>{
+  const rgb=parseInt(colors[i].slice(1),16)
+  const color=0x1000000+(rgb>>16)+(rgb&0xff00)+((rgb&255)<<16)
+  const label=id(i)+' | '+c.hz+(d.mode==='sweep'?' to '+d.end:'')+' Hz | '+c.phase+' deg | '+delayOf(c)+' smp | '+c.peak+' dBFS | az '+c.azimuth
+  lines.push('  <TRACK','    NAME "'+label+'"','    PEAKCOL '+color,'    VOLPAN 1 0 -1 -1 1','    MUTESOLO 1 0 0','    MAINSEND 0 0','    REC 0 0 0 0 0 0 0 0','    <ITEM','      POSITION 0','      LENGTH '+seconds,'      LOOP 0','      FADEIN 1 0 0 1 0 0 0 1 0 0 1 0 0','      FADEOUT 1 0 0 1 0 0 0 1 0 0 1 0 0','      NAME "'+id(i)+'.wav"','      SOFFS 0','      PLAYRATE 1 1 0 -1 0 0.0025','      <SOURCE WAVE','        FILE "'+id(i)+'.wav"','      >','    >','  >')
+ })
+ return lines.concat('>','').join('\r\n')
+}
+wrap('render',()=>exportKit(false))
+wrap('rpp',()=>exportKit(true))
+async function exportKit(withProject){
+ const d=design(),files=[],manifest={design:d,frames:lengthOf(d),files:[]}
+ lock(true)
+ try{
+  for(let c of d.channels){
+   say('Rendering '+c.id+' of '+d.channels.length+' …');await wait()
+   const a=wav(d,c),name=c.id+'.wav'
+   manifest.files.push({id:c.id,name,sha256:await sha(a)});files.push([name,a])
+  }
+  if(withProject){
+   const bytes=enc(project(d))
+   manifest.project={name:'OpenfReQ.RPP',sha256:await sha(bytes),version:'0.5'}
+   files.push([manifest.project.name,bytes])
+  }
+  files.unshift(['manifest.json',enc(json(manifest))],['design.json',enc(json(d))])
+  save('OpenfReQ-'+(withProject?'REAPER-':'')+channels.length+'ch.zip',archive(files),'application/zip')
+  say('Kit generated. Choose Verify & record to inspect the downloaded ZIP.')
+ }finally{lock(false)}
+}
+function unpack(a){
+ let v=view(a),files=new Map(),p=0
+ while(p+30<=a.length&&v.getUint32(p,true)===0x04034b50){
+  let n=v.getUint16(p+26,true),s=v.getUint32(p+18,true),j=p+30+n
+  need(n<40&&j+s<=a.length&&files.size<19&&v.getUint32(p+6,true)===0&&v.getUint16(p+28,true)===0,'Unsupported ZIP layout.')
+  let name=dec(a.subarray(p+30,j)),b=a.subarray(j,j+s)
+  need(!files.has(name)&&crc(b)===v.getUint32(p+14,true),'Duplicate or damaged file.')
+  files.set(name,b);p=j+s
+ }
+ return files
+}
+async function check(file){
+ need(file.size<71000000,'Kit exceeds this version’s size limit.')
+ const a=new Uint8Array(await file.arrayBuffer()),files=unpack(a)
+ need(files.get('manifest.json')?.length<100000&&files.get('design.json')?.length<100000,'Missing or invalid manifest/design.')
+ let raw=files.get('manifest.json'),m=JSON.parse(dec(raw)),d=validate(m.design),L=lengthOf(d)
+ need(m.project===undefined||m.project&&typeof m.project==='object','Invalid project metadata.')
+ if(m.project){
+  const b=files.get('OpenfReQ.RPP')
+  need(b&&b.length<60000&&m.project.version==='0.5'&&m.project.name==='OpenfReQ.RPP'&&await sha(b)===m.project.sha256&&dec(b)===project(d),'REAPER project mismatch.')
+ }
+ need(files.size===d.channels.length+(m.project?3:2)&&m.files.length===d.channels.length&&m.frames===L&&dec(files.get('design.json'))===json(d),'Design, length or count mismatch.')
+ let rebuilt=new Uint8Array(await archive([...files]).arrayBuffer())
+ need(a.length===rebuilt.length&&a.every((b,i)=>b===rebuilt[i]),'Archive altered or repacked.')
+ for(let i=0;i<d.channels.length;i++){
+  const c=d.channels[i],f=m.files[i],b=files.get(c.id+'.wav')
+  $('checklog').textContent='Checking '+c.id+' …';await wait()
+  need(b&&f.id===c.id&&f.name===c.id+'.wav'&&await sha(b)===f.sha256,'Channel or digest mismatch on '+c.id)
+  need(b.length===44+L*3+L%2&&header(L).every((x,j)=>b[j]===x),'PCM mismatch on '+c.id)
+  const start=Math.round(c.delay*F/1000),last=L-1-start,r=d.fade*F/1000,amp=M*Math.pow(10,c.peak/20)
+  const slope=d.mode==='sweep'?(d.end-c.hz)*F/last:0
+  for(let n=0,j=44;n<L;n++,j+=3){
+   const x=(b[j]|b[j+1]<<8|b[j+2]<<16)<<8>>8,k=n-start,t=k/F
+   let ref=0
+   if(k>=0){
+    let ramp=Math.min(r,k,last-k)
+    ref=amp*Math.sin(Math.PI*ramp/(2*r))**2*Math.sin(c.phase*Math.PI/180+tau*c.hz*t+Math.PI*slope*t*t)
+   }
+   if(Math.abs(x)>Math.ceil(amp)||Math.abs(x-ref)>1)throw Error(c.id+' sample mismatch at '+n)
+  }
+ }
+ return {project:m.project?'REAPER 0.5':'WAV',name:d.name,manifestSHA256:await sha(raw),channels:d.channels.length,frames:L}
+}
+wrap('inspect',()=>$('zip').click())
+$('zip').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return
+ if(['gear','route','notes'].some(k=>$(k).value)&&!confirm('Clear current notes before checking another kit?'))return
+ for(let k of ['gear','route','notes'])$(k).value=''
+ verified=null;$('checklog').textContent='Reading archive …';lock(true)
+ try{
+  verified=await check(file)
+  $('checklog').textContent='PASS · '+verified.project+' · '+verified.name+' · '+verified.channels+' channels · '+verified.frames+' samples each\nManifest SHA-256\n'+verified.manifestSHA256+'\nDigital checks only. The digest identifies this file and cannot prove authorship.'
+  say('Kit verified · No physical measurements made')
+ }catch(err){$('checklog').textContent='FAIL · '+err.message;say('Kit failed validation',true)}finally{lock(false)}
+}
+wrap('record',()=>{need(verified,'Verify a kit first.');save('bench-record.json',json({format:'openfreqlab-record/0.4',savedUTC:new Date().toISOString(),kit:verified,available:$('gear').value,configured:$('route').value,observations:$('notes').value||'Unmeasured',source:'Manual entry'}),'application/json')})
+</script></html>
