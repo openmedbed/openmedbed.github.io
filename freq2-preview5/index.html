@@ -115,7 +115,6 @@ mode='beat';beatPending=false;document.body.dataset.audio='beat';$('volume').oni
 function tickBeat(){if(mode!=='beat'||!audio)return;let remaining=Math.ceil(beatEnd-audio.currentTime);if(remaining<=0){stop();$('beatStatus').textContent='Session complete';return}let status='Beats · '+Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0')+' left';$('beatStatus').textContent=status;$('status').textContent=status}
 setInterval(tickBeat,250);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(mode==='beat'||beatPending)){stop();$('beatStatus').textContent='Stopped when the page was hidden.'}});
-refreshBeat();
 async function play(kind){stop();if(kind==='mix'&&![0,1,2,3].some(i=>num('g'+i)>0)){$('msg').textContent='All layers are silent. Pick a soundscape in Listen.';return}let id=serial;try{audio=new (window.AudioContext||window.webkitAudioContext)();await audio.resume();if(serial!==id)return;let a=audio;bus=a.createGain();bus.gain.value=0;bus.connect(a.destination);env=a.createGain();env.connect(bus);mode=kind;document.body.dataset.audio=kind;
 if(kind==='mix'){for(let i=0;i<4;i++)sound(i);timer();$('go').textContent='■ End mix'}else{notes=flatten(queued);origin=a.currentTime+.08;finish=origin;for(let n of notes){let o=a.createOscillator(),g=a.createGain();o.frequency.value=n.f;o.type=n.w;o.connect(g);g.connect(env);g.gain.setValueAtTime(0,finish);g.gain.linearRampToValueAtTime(.38,finish+.02);finish+=n.d;n.to=finish;g.gain.setValueAtTime(.38,finish-.02);g.gain.linearRampToValueAtTime(0,finish);o.start(finish-n.d);o.stop(finish)}}started=Date.now();$('volume').oninput()}catch{if(id===serial){stop();$('msg').textContent='Audio unavailable. Check your browser audio settings and try again.'}}}
 $('go').onclick=()=>mode==='mix'?stop():play('mix');$('stop').onclick=()=>{stop();resetGuide()}
@@ -201,5 +200,5 @@ function markMix(){let entry=Object.entries(presets).find(([k,vs])=>vs.every((v,
 for(let i=0;i<4;i++)$('g'+i).addEventListener('input',markMix)
 const colorCard=$('spectrum').parentElement, previewCard=$('patch').parentElement, preview=document.createElement('div');preview.id='colorPreview';colorCard.insertBefore(preview,$('spectrum'));[previewCard.firstElementChild,$('patch'),$('values'),$('full'),$('fullhelp')].forEach(e=>preview.append(e));
 const disclaimer=previewCard.querySelector('p');disclaimer.classList.add('color-note');preview.append(disclaimer);const sessionTools=document.createElement('div');sessionTools.className='row session-tools';document.querySelector('header').append(sessionTools);sessionTools.append($('save'),$('load'));$('save').textContent='Save';$('save').setAttribute('aria-label','Save session');$('load').textContent='Open';$('load').setAttribute('aria-label','Open saved session');
-document.body.dataset.audio='off';draw();markMix();show(0)
+document.body.dataset.audio='off';draw();markMix();show(0);refreshBeat()
 </script></html>
