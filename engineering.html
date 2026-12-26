@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Engineering Documentation | OpenMedBed</title><link rel="stylesheet" href="site.css"><link rel="icon" href="omb-favicon.png" type="image/png"><style>main .wrap{max-width:970px}main h1{font-size:clamp(30px,5vw,50px);line-height:1.12;margin:14px 0}main h2{font-size:1.55rem;margin:2rem 0 .6rem}main a{color:var(--teal);font-weight:650}main .card{margin:1.5rem 0}main li{margin:.6rem 0}</style></head><body><header><div class="wrap"><a class="brand" href="index.html"><img src="omb-icon.png" width="48" height="48" alt="">Open<span>Med</span>Bed</a><nav aria-label="Main navigation"><a href="vision.html">Vision</a>
+<a href="research.html">Research</a>
+<a href="methodology.html">Methodology</a>
+<a href="biological-framework.html">Biological Framework</a>
+<a href="hardware.html">Hardware</a>
+<a href="software.html">Software</a>
+<a href="collaboration.html">Collaboration</a>
+<a href="governance.html">Governance</a>
+<a href="licensing.html">Licensing</a>
+<a href="safety.html">Safety &amp; Ethics</a>
+<a href="resources.html">Resources</a>
+<a href="about.html">About</a><a class="forum" href="https://openmedbed.discourse.group/">Citizen Science Forum ↗</a></nav></div></header><main><section class="section"><div class="wrap">
+<div class="kicker">Hardware / Test 1 · Revision 0.1 · December 26, 2026</div>
+<h1>Engineering documentation</h1>
+<p class="intro">Can eight audio channels reproduce the order, timing, phase and amplitude programmed in REAPER?</p>
+<p><strong>Proposed · No bench results yet.</strong> This record covers the first electrical checks. Room acoustics require separate measurements. No biological or clinical conclusions follow from these tests.</p>
+<article class="card">
+<h2 style="margin-top:0">Proposed signal path</h2>
+<ol>
+<li><strong>Playback</strong> — One computer running REAPER sends eight logical channels, CH01 through CH08, to one Behringer UMC1820 interface.</li>
+<li><strong>Interface</strong> — Check each selected line output against a common reference. Record the actual jack labels and software assignments before connecting the next stage.</li>
+<li><strong>Amplification</strong> — Check eight channels of one Dayton Audio MA1240a under a documented load. Keep the amplifier measurements separate from the interface readings.</li>
+<li><strong>Acoustic follow-up</strong> — Eight Dayton Audio T652-AIR loudspeakers are planned for later mapping. Record speaker positions and microphone geometry separately.</li>
+</ol>
+<p>These are logical channel names. The physical wiring map, load and measurement connections await bench verification. See <a href="safety.html">safety and ethics</a> before planning a build.</p>
+</article>
+<h2>Before the first run</h2>
+<p>Publish the routing map, playback files, software versions, sample rate, frequencies, target levels and offsets. Document the instruments, calibration checks, load and uncertainty estimates. Set numerical tolerances before scoring. These items remain open.</p>
+<p>Follow the <a href="methodology.html#audio-check">draft measurement and scoring protocol</a>. Repeat the complete sequence three times, checking the same reference between capture groups. Preserve every trace, including failed and inconclusive runs.</p>
+<h2>Electrical measurement worksheet</h2>
+<p><a href="test-1-record.csv" download>Download the blank worksheet (CSV)</a> · Eight channels × three repeats</p>
+<p>Use a fresh copy for each stage and test condition. Give each run an ID and link its settings and raw traces by filename. Record delay in microseconds, phase in degrees and amplitude in RMS volts. Leave missing readings blank and explain why in the notes. Leave decisions unscored until the limits are fixed.</p>
+<h2>Results from the Lab</h2>
+<p>No runs have been reported. The first report should identify the design revision and include the as-built diagram, itemized costs, settings, raw traces, calculations, deviations and limitations. Where available, list manufacturer MSRP separately from actual cost. Other sources may be considerably less expensive.</p>
+<h2>How to read project status</h2>
+<dl>
+<dt><strong>Proposed</strong></dt><dd>A design is available for review.</dd>
+<dt><strong>Constructed</strong></dt><dd>The assembled system and actual connections are documented.</dd>
+<dt><strong>Tested</strong></dt><dd>Measurements and outcomes are available for the stated conditions. A tested design can still fail.</dd>
+<dt><strong>Independently replicated</strong></dt><dd>An independent group has repeated the procedure and documented comparable results. We will also record conflicting findings.</dd>
+</dl>
+<h2>Revision history</h2>
+<p>December 26, 2026 · 0.1 · Added the proposed signal path, open decisions and blank worksheet. The December 17 bench protocol remains a draft.</p>
+<p>To flag an error, include the revision and channel or step involved in the <a href="https://openmedbed.discourse.group/">Citizen Science Forum</a>.</p>
+</div></section></main><footer><div class="wrap"><strong>OpenMedBed</strong><p>Open knowledge. Accessible instrumentation. Collaborative discovery.</p><p>Foundational research · Website v0.5 · December 2026</p></div><div class="wrap"><p><a href="licensing.html">Open licensing</a></p></div></footer></body></html>
