@@ -27,15 +27,39 @@
 <li><strong>Score each channel and repeat.</strong> Compare measured values with programmed targets. Use the shortest angular difference for phase. Pass only when channel order is correct and every error including uncertainty stays within its limit. A confirmed wrong order or an error entirely outside tolerance fails. Missing data, unstable references or uncertainty crossing a limit leave that measurement inconclusive.</li>
 <li><strong>Publish the record.</strong> Include raw captures, channel mapping, instrument settings, calculations, uncertainty, all outcomes and departures from the plan. Date any revision and explain why it was made.</li>
 </ol>
+<h3 id="traceability">From a paper to a bench decision</h3>
+<p>December 26, 2026 · Draft traceability record for Test 1. No measurements yet. Use a stable decision ID to connect the reason for a choice, the dated test plan and the original measurement files. State whether the choice came from a publication, an engineering need or an exploratory question.</p>
+<p><strong>What does “phase” refer to?</strong> In BPI Discovery v1.0.1, D-00282 (<a href="https://pubmed.ncbi.nlm.nih.gov/27318231/">PMID 27318231</a>, <a href="https://doi.org/10.1016/j.sleep.2015.10.016">original paper</a>) concerns sound delivery timed to a slow wave in an EEG during a nap. In Test 1, we compare each output with a reference output. These are different timing relationships.</p>
+<p><strong>Source assessment.</strong> This retrospective example illustrates the distinction. It did not determine the design. The abstract supplies no basis for choosing eight channels or setting an allowable interchannel error. Test 1 cannot establish synchronization to an EEG. Review limited to the abstract. No comparison of conflicting studies or independent human review has been completed. The founder directs both projects.</p>
+<dl>
+<dt id="t1-01"><strong>T1-01 · Channel identity and order</strong></dt>
+<dd>Engineering choice. Eight outputs match the planned array. Compare the programmed sequence with the observed output order. Retain the channel map and labeled captures for each repeat. A confirmed reversal or swap fails the order check.</dd>
+<dt id="t1-02"><strong>T1-02 · Relative timing and phase</strong></dt>
+<dd>Engineering choice. A programmed delay can differ from the delivered delay. Record the reference channel, waveform timing marker, delay in microseconds, frequency and phase in degrees with the sign convention. Retain paired traces and drift checks. Phase alone cannot distinguish delays that differ by a whole cycle.</dd>
+<dt id="t1-03"><strong>T1-03 · Electrical amplitude</strong></dt>
+<dd>Engineering choice. Compare the target and measured level at the same point in the signal chain under the stated load. Record the voltage unit, amplitude convention and measurement window. Keep interface and amplifier results separate. Electrical amplitude alone cannot establish sound pressure.</dd>
+</dl>
+<p><strong>Before scoring:</strong> Numerical targets and limits remain open. Document their engineering basis and measurement uncertainty before collecting test data. Link each run to the applicable decision IDs below. If a result changes a decision, retain the original entry and link its dated replacement.</p>
+<details><summary>Copy a decision record for another investigation</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Decision ID, date, version and responsible person
+Question, design choice and basis
+BPI release and record ID, DOI or PMID, source location or page
+What was measured, units, reference, conditions and controls
+What transfers to this design and what does not
+Conflicting evidence, uncertainty, alternatives and unresolved questions
+Independent review status, reviewer interests, date, outcome and differences
+Test plan version, measurement point, target, units, tolerance and rationale
+Run IDs, raw trace links, result and effect on the decision
+Revision history and superseded decision</pre></details>
+<p>For literature-based choices, apply <a href="https://biophysicalinquiry.org/governance.html#design-review">BPI’s independent review policy</a>. Record “not applicable” for a source field when the decision is purely engineering-based.</p>
 <h3 id="report">Bench report template</h3>
-<p>Use one row per channel per repeat. Keep the original traces even when a run fails or cannot be scored.</p>
+<p>Use one row per quantity, measurement point, channel and repeat. Keep the original traces even when a run fails or cannot be scored.</p>
 <details><summary>Open the blank report for copying</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Run ID, date, operator and reviewer
 Plan version, equipment and configuration
 Reference channel, load, calibration and drift checks
 Waveform, frequency, sample rate and channel order
 Limits fixed before testing and their basis
 
-Repeat | Channel | Quantity and unit | Target | Measured | Error | Uncertainty | Limit | Decision | Trace file
+Decision ID | Measurement point | Repeat | Channel | Quantity and unit | Target | Measured | Error | Uncertainty | Limit | Decision | Trace file
 
 Unexpected observations and deviations
 Raw data and calculation links
